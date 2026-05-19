@@ -11,10 +11,10 @@ if (!isset($_SESSION['usuario_id'])) {
     exit;
 }
 
-require_once 'src/models/User.php';
-require_once 'src/models/Product.php';
-require_once 'src/models/Supplier.php';
-require_once 'src/models/Cart.php';
+require_once __DIR__ . '/../src/models/User.php';
+require_once __DIR__ . '/../src/models/Product.php';
+require_once __DIR__ . '/../src/models/Supplier.php';
+require_once __DIR__ . '/../src/models/Cart.php';
 
 $usuario_id = $_SESSION['usuario_id'];
 $usuario_nome = $_SESSION['usuario_nome'];

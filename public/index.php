@@ -14,7 +14,7 @@ if (isset($_SESSION['usuario_id'])) {
 
 // Se houver POST, é tentativa de login ou registro
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    require_once 'src/models/User.php';
+    require_once __DIR__ . '/../src/models/User.php';
     
     $action = $_POST['action'] ?? '';
     

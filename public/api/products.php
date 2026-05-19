@@ -15,7 +15,7 @@ if (!isset($_SESSION['usuario_id'])) {
 
 header('Content-Type: application/json');
 
-require_once '../src/models/Product.php';
+require_once __DIR__ . '/../../src/models/Product.php';
 
 $usuario_id = $_SESSION['usuario_id'];
 $action = $_GET['action'] ?? $_POST['action'] ?? '';
