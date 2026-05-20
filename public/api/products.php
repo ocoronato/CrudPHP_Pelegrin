@@ -47,6 +47,22 @@ try {
             echo json_encode(['sucesso' => true, 'dados' => $produtos]);
             break;
 
+        case 'available':
+            // Produtos disponíveis para compra (exclui os do próprio usuário)
+            $produtos = $product->getAvailable($usuario_id);
+            echo json_encode(['sucesso' => true, 'dados' => $produtos]);
+            break;
+
+        case 'getById':
+            $id = $_GET['id'] ?? 0;
+            $p = $product->getById($id);
+            if ($p) {
+                echo json_encode(['sucesso' => true, 'dados' => $p]);
+            } else {
+                throw new Exception('Produto não encontrado');
+            }
+            break;
+
         case 'update':
             $product->id = $_POST['id'] ?? 0;
             $product->nome = $_POST['nome'] ?? '';

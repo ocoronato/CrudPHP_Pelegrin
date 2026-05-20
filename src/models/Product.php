@@ -67,18 +67,17 @@ class Product {
     }
 
     /**
-     * Obter produtos disponíveis para carinho (todos exceto do próprio usuário)
+     * Obter produtos disponíveis para compra (inclui produtos do próprio usuário)
      */
     public function getAvailable($usuario_id) {
         $query = "SELECT p.*, f.nome as fornecedor_nome, u.nome as usuario_nome
                   FROM " . $this->table . " p
                   LEFT JOIN fornecedores f ON p.fornecedor_id = f.id
                   LEFT JOIN usuarios u ON p.usuario_id = u.id
-                  WHERE p.usuario_id != :usuario_id AND p.estoque > 0
+                  WHERE p.estoque > 0
                   ORDER BY p.nome ASC";
 
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':usuario_id', $usuario_id);
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

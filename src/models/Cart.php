@@ -61,7 +61,7 @@ class Cart {
     /**
      * Adicionar produto ao carrinho
      */
-    public function addItem($carrinho_id, $produto_id, $preco_unitario) {
+    public function addItem($carrinho_id, $produto_id, $preco_unitario, $quantidade = 1) {
         // Verificar se produto já está no carrinho
         $query = "SELECT id FROM " . $this->items_table . "
                   WHERE carrinho_id = :carrinho_id 
@@ -73,19 +73,31 @@ class Cart {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return false; // Produto já existe
+            // Atualizar quantidade somando
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+            $itemId = $row['id'];
+            $query = "UPDATE " . $this->items_table . " SET quantidade = quantidade + :quantidade WHERE id = :id";
+            $upd = $this->conn->prepare($query);
+            $upd->bindParam(':quantidade', $quantidade);
+            $upd->bindParam(':id', $itemId);
+            if ($upd->execute()) {
+                $this->updateTotal($carrinho_id);
+                return true;
+            }
+            return false;
         }
 
-        // Adicionar novo item
+        // Adicionar novo item com a quantidade fornecida
         $query = "INSERT INTO " . $this->items_table . "
                   SET carrinho_id = :carrinho_id,
                       produto_id = :produto_id,
-                      quantidade = 1,
+                      quantidade = :quantidade,
                       preco_unitario = :preco_unitario";
 
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':carrinho_id', $carrinho_id);
         $stmt->bindParam(':produto_id', $produto_id);
+        $stmt->bindParam(':quantidade', $quantidade);
         $stmt->bindParam(':preco_unitario', $preco_unitario);
 
         if ($stmt->execute()) {

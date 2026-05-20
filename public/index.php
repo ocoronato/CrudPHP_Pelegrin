@@ -6,9 +6,9 @@
 
 session_start();
 
-// Se já autenticado, redirecionar para dashboard
+// Se já autenticado, mostrar dashboard
 if (isset($_SESSION['usuario_id'])) {
-    header('Location: /dashboard.php');
+    require_once __DIR__ . '/../src/views/dashboard.php';
     exit;
 }
 
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['usuario_nome'] = $user->nome;
             $_SESSION['usuario_email'] = $user->email;
             
-            header('Location: /dashboard.php');
+            header('Location: ./index.php');
             exit;
         } else {
             $error = 'Email ou senha incorretos!';
@@ -67,63 +67,92 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Gestão de Produtos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 24px;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent 8%),
+                        radial-gradient(1000px 400px at 90% 90%, rgba(0,208,255,0.04), transparent 10%),
+                        linear-gradient(180deg, #0b0c10, #0f1115);
+            color: #e6e6ee;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
         }
         .auth-container {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            padding: 40px;
-            max-width: 450px;
             width: 100%;
+            max-width: 500px;
+            padding: 36px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 18px 50px rgba(3,3,8,0.45);
+            backdrop-filter: blur(14px) saturate(120%);
         }
         .auth-container h1 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
         }
         .auth-container p {
-            color: #666;
+            color: rgba(230,230,238,0.78);
             margin-bottom: 30px;
+            line-height: 1.5;
         }
-        .btn-primary {
-            background: #667eea;
-            border: none;
-            padding: 12px;
-            font-weight: 600;
-        }
-        .btn-primary:hover {
-            background: #764ba2;
+        .form-label {
+            color: rgba(166,166,178,0.95);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
         }
         .form-control {
-            border: 1px solid #ddd;
-            padding: 12px;
-            border-radius: 5px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #e6e6ee;
+            border-radius: 12px;
+            padding: 14px 12px;
+            box-shadow: none;
+            outline: none;
+        }
+        .form-control::placeholder {
+            color: rgba(166,166,178,0.65);
         }
         .form-control:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            border-color: rgba(124,92,255,0.8);
+            box-shadow: 0 0 0 0.2rem rgba(124,92,255,0.18);
+            background: rgba(255,255,255,0.06);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #7c5cff, #00d0ff);
+            border: none;
+            padding: 14px 16px;
+            font-weight: 700;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(124,92,255,0.18);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
         }
         .alert {
             margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.06);
+            color: #f7f7ff;
         }
         .toggle-auth {
             text-align: center;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,0.08);
         }
         .toggle-auth a {
-            color: #667eea;
+            color: #7c5cff;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
         .toggle-auth a:hover {
             text-decoration: underline;

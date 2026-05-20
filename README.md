@@ -1,52 +1,50 @@
 # Sistema de Gestão de Produtos
 
 ## 📋 Descrição
-Um mini sistema de gestão de produtos com funcionalidades de cadastro de usuários, produtos, fornecedores e carrinho de compras. O projeto implementa conceitos de Orientação a Objetos, relacionamento entre objetos e autenticação com hash de senha.
+Mini sistema web de gestão de produtos com cadastro de usuários, fornecedores, produtos e carrinho de compras. O projeto utiliza PHP para backend, MySQL como banco de dados e uma interface responsiva com Bootstrap e JavaScript.
 
 ## 👥 Equipe
 
 | Nome | RA |
 |------|-----|
-| [Nome do Aluno] | [RA] |
-| [Nome do Aluno] | [RA] |
-
-## 🎯 Objetivos
-
-- ✅ Implementar sistema de autenticação com hash SHA256
-- ✅ CRUD completo de Produtos, Fornecedores e Carrinho
-- ✅ Banco de dados relacional com MySQL
-- ✅ Interface interativa com AJAX
-- ✅ Carrinho de compras funcional
-- ✅ Boas práticas de UX/UI design
+| Felipe Coronato | 60300641 |
+| Paulo Ricardo de Almeida | 60003496 |
 
 ## 🛠️ Tecnologias
 
 ### Backend
 - PHP 7.4+
-- MySQL 5.7+
+- MySQL
 - PDO (PHP Data Objects)
 
 ### Frontend
 - HTML5
 - CSS3
 - JavaScript (Vanilla)
-- Bootstrap 5 / Tailwind CSS
+- Bootstrap 5
+- Bootstrap Icons
 
 ### Ferramentas
-- Git (Controle de Versão)
-- MySQL Workbench (Modelagem)
-- Figma (Design/Mockups)
+- Git
+- XAMPP / Apache
+- MySQL Workbench
+- Figma
 
 ## 📁 Estrutura do Projeto
 
 ```
 TrabPelegrin/
 ├── public/
-│   ├── index.php          # Página principal
+│   ├── api/
+│   │   ├── cart.php
+│   │   ├── logout.php
+│   │   ├── products.php
+│   │   └── suppliers.php
 │   ├── css/
 │   │   └── style.css
 │   ├── js/
 │   │   └── main.js
+│   ├── index.php
 │   └── images/
 ├── src/
 │   ├── config/
@@ -54,121 +52,98 @@ TrabPelegrin/
 │   │   └── init_db.php
 │   ├── controllers/
 │   │   ├── AuthController.php
+│   │   ├── CartController.php
 │   │   ├── ProductController.php
-│   │   ├── SupplierController.php
-│   │   └── CartController.php
+│   │   └── SupplierController.php
 │   ├── models/
-│   │   ├── User.php
+│   │   ├── Cart.php
 │   │   ├── Product.php
 │   │   ├── Supplier.php
-│   │   └── Cart.php
+│   │   └── User.php
 │   └── views/
-│       ├── login.php
-│       ├── register.php
-│       ├── products.php
-│       ├── suppliers.php
 │       ├── cart.php
-│       └── dashboard.php
+│       ├── dashboard.php
+│       ├── login.php
+│       ├── products.php
+│       ├── register.php
+│       └── suppliers.php
 ├── docs/
-│   ├── mockups.md        # Links para Figma
-│   └── der.md            # Diagrama ER
+│   ├── MOCKUPS.md
+│   └── der.md
 ├── README.md
 └── .gitignore
 ```
 
+## 🚀 Funcionalidades
+
+- Registro de usuários com verificação de email
+- Login com sessão obrigatória para acesso ao dashboard
+- Dashboard com métricas de produtos, fornecedores e itens no carrinho
+- Cadastro e edição de produtos
+- Cadastro e edição de fornecedores
+- Lista de produtos disponíveis para compra
+- Carrinho de compras com:
+  - adição de itens
+  - remoção de itens
+  - limpeza do carrinho
+  - finalização de compra com verificação de estoque
+- API RESTful via AJAX para operações assíncronas
+
 ## ⚙️ Instalação e Configuração
 
-### 1. Clonar o Repositório
+### 1. Clonar o repositório
 ```bash
 git clone https://seu-repositorio.git
 cd TrabPelegrin
 ```
 
-### 2. Configurar Banco de Dados
+### 2. Configurar o banco de dados
+Ajuste as credenciais de acesso em `src/config/Database.php` se necessário.
+
+### 3. Criar o banco de dados e as tabelas
 ```bash
-# A base de dados será criada automaticamente
-# Verifique a configuração em src/config/Database.php
+php src/config/init_db.php
 ```
 
-### 3. Iniciar o Servidor PHP
+### 4. Executar a aplicação
 ```bash
 php -S localhost:8000 -t public
 ```
 
-### 4. Acessar a Aplicação
+Ou use XAMPP definindo o diretório `public/` como raiz do servidor.
+
+### 5. Acessar no navegador
 ```
 http://localhost:8000
 ```
 
-## 📊 Documentação
+## 🔌 Endpoints da API
 
-### Etapa 1 - Análise (Mockups)
-Os mockups das telas estão disponíveis em:
-- [Figma Mockups](link_do_figma)
+- `public/api/products.php?action=create|read|available|getById|update|delete`
+- `public/api/suppliers.php?action=create|read|getById|update|delete`
+- `public/api/cart.php?action=add|purchase|remove|clear|get`
+- `public/api/logout.php`
 
-**Telas Identificadas:**
-- Login / Registro
-- Dashboard
-- Cadastro de Produtos
-- Cadastro de Fornecedores
-- Listagem de Produtos (com seleção)
-- Carrinho de Compras
+## 🗄️ Estrutura do Banco de Dados
 
-### Etapa 2 - Modelagem (DER)
-O Diagrama Entidade-Relacionamento está disponível em:
-- [MySQL Workbench DER](docs/der.md)
+### Tabelas
+- `usuarios`
+- `fornecedores`
+- `produtos`
+- `carrinhos`
+- `carrinho_produtos`
 
-**Tabelas Principais:**
-- `usuarios` - Dados de usuários
-- `produtos` - Cadastro de produtos
-- `fornecedores` - Dados de fornecedores
-- `carrinho` - Itens do carrinho
-- `carrinho_produtos` - Relacionamento muitos-para-muitos
+### Relacionamentos principais
+- `usuarios.id` → `fornecedores.usuario_id`
+- `usuarios.id` → `produtos.usuario_id`
+- `fornecedores.id` → `produtos.fornecedor_id`
+- `usuarios.id` → `carrinhos.usuario_id`
+- `carrinhos.id` → `carrinho_produtos.carrinho_id`
+- `produtos.id` → `carrinho_produtos.produto_id`
 
 ## 🔐 Segurança
 
-- Senhas armazenadas com hash SHA256
-- Proteção contra SQL Injection (PDO)
-- Validação de entrada no cliente e servidor
-- Sessions seguras
-
-## 📝 Convenções de Commit
-
-Seguimos as convenções de commit semântico:
-
-```
-feat: nova funcionalidade
-fix: correção de bug
-docs: alterações na documentação
-style: formatação, sem mudança de código
-refactor: refatoração de código
-perf: melhorias de performance
-test: adição de testes
-```
-
-Exemplo:
-```
-feat: adicionar funcionalidade de carrinho de compras
-fix: corrigir erro de validação de email
-docs: atualizar README com instruções de instalação
-```
-
-## 🚀 Como Contribuir
-
-1. Criar branch para sua feature: `git checkout -b feature/minha-feature`
-2. Fazer commits descritivos: `git commit -m "feat: descrição clara"`
-3. Push para o branch: `git push origin feature/minha-feature`
-4. Abrir Pull Request
-
-## 📄 Licença
-
-Este projeto é acadêmico e não possui licença específica.
-
-## 📧 Suporte
-
-Para dúvidas ou problemas, consulte a documentação ou abra uma issue no repositório.
-
----
-
-**Última atualização:** [Data]
-**Status do Projeto:** Em desenvolvimento
+- Senhas armazenadas usando hash SHA256
+- Uso de PDO com prepared statements para evitar SQL injection
+- Controle de acesso por sessão PHP
+- Validação de dados no frontend e backend

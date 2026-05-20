@@ -46,6 +46,16 @@ try {
             echo json_encode(['sucesso' => true, 'dados' => $fornecedores]);
             break;
 
+        case 'getById':
+            $id = $_GET['id'] ?? 0;
+            $f = $supplier->getById($id);
+            if ($f) {
+                echo json_encode(['sucesso' => true, 'dados' => $f]);
+            } else {
+                throw new Exception('Fornecedor não encontrado');
+            }
+            break;
+
         case 'update':
             $supplier->id = $_POST['id'] ?? 0;
             $supplier->nome = $_POST['nome'] ?? '';
